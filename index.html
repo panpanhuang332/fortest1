@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服務品質 期中考測驗</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --parchment: #fdf6e8;
+    --warm: #f5ead0;
+    --gold: #c9933a;
+    --gold-light: #e8b96a;
+    --gold-dark: #9a6f22;
+    --red: #c0392b;
+    --green: #1e7e34;
+    --grey: #6b5f4e;
+    --shadow: rgba(90, 60, 10, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(201,147,58,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(201,147,58,0.06) 0%, transparent 60%);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #2c1a05 0%, #5c3a0f 50%, #3d2208 100%);
+    color: #fdf6e8;
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 20px,
+      rgba(201,147,58,0.04) 20px, rgba(201,147,58,0.04) 40px
+    );
+  }
+  .header-badge {
+    display: inline-block;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    padding: 0.2rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: #fdf6e8;
+    position: relative;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .header-sub {
+    margin-top: 0.5rem;
+    color: var(--gold-light);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    position: relative;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-wrap {
+    background: #fff8ec;
+    border-bottom: 1px solid #e8d9b8;
+    padding: 0.7rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  #progress-label { font-size: 0.82rem; color: var(--grey); white-space: nowrap; font-weight: 500; }
+  #progress-bar-track {
+    flex: 1;
+    height: 8px;
+    background: #e8d9b8;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  #progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+  #progress-count { font-size: 0.82rem; color: var(--gold-dark); font-weight: 700; white-space: nowrap; }
+
+  /* ── MAIN CONTAINER ── */
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* ── START SCREEN ── */
+  #start-screen {
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+  .start-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  #start-screen h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.6rem;
+    color: var(--gold-dark);
+    margin-bottom: 1rem;
+  }
+  .start-info {
+    background: #fff8ec;
+    border: 1px solid #e8d9b8;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+    max-width: 480px;
+    text-align: left;
+  }
+  .start-info li {
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed #e8d9b8;
+    font-size: 0.95rem;
+    color: var(--grey);
+    list-style: none;
+    display: flex;
+    gap: 0.6rem;
+  }
+  .start-info li:last-child { border-bottom: none; }
+  .start-info li span:first-child { color: var(--gold); }
+
+  /* ── CHAPTER TAG ── */
+  .chapter-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.7rem;
+    border-radius: 99px;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+    vertical-align: middle;
+  }
+  .type-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 99px;
+    margin-left: 0.4rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .type-tf { background: #e8f4fd; color: #2471a3; }
+  .type-mc { background: #fef9e7; color: #9a7d0a; }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: #fff;
+    border: 1px solid #e8d9b8;
+    border-radius: 16px;
+    padding: 1.8rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    animation: slideIn 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .q-number {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.82rem;
+    color: var(--grey);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .q-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+    font-weight: 500;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 0.7rem; }
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--warm);
+    border: 2px solid #e8d9b8;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.6;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #fef3dc;
+    border-color: var(--gold-light);
+    transform: translateX(3px);
+  }
+  .option-btn.selected {
+    background: #fef3dc;
+    border-color: var(--gold);
+    font-weight: 600;
+  }
+  .option-btn.correct {
+    background: #d5f5e3;
+    border-color: var(--green);
+    color: #145a32;
+    font-weight: 700;
+  }
+  .option-btn.wrong {
+    background: #fadbd8;
+    border-color: var(--red);
+    color: #7b241c;
+  }
+  .option-btn:disabled { cursor: default; }
+
+  /* ── TF OPTIONS ── */
+  .tf-options { display: flex; gap: 1rem; }
+  .tf-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border: 2px solid #e8d9b8;
+    border-radius: 10px;
+    background: var(--warm);
+    font-size: 1.1rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-weight: 600;
+  }
+  .tf-btn:hover:not(:disabled) {
+    background: #fef3dc;
+    border-color: var(--gold-light);
+    transform: scale(1.03);
+  }
+  .tf-btn.selected { background: #fef3dc; border-color: var(--gold); }
+  .tf-btn.correct  { background: #d5f5e3; border-color: var(--green); color: #145a32; }
+  .tf-btn.wrong    { background: #fadbd8; border-color: var(--red); color: #7b241c; }
+  .tf-btn:disabled { cursor: default; }
+
+  /* ── EXPLANATION BOX ── */
+  .explanation-box {
+    margin-top: 1.2rem;
+    background: linear-gradient(135deg, #fefce8, #fef9e7);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #4a3a1a;
+    animation: fadeInUp 0.3s ease;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .explanation-box strong { color: var(--gold-dark); }
+  .answer-badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+  }
+  .badge-correct-ans { background: #d5f5e3; color: #145a32; }
+  .result-icon { font-size: 1.1rem; margin-right: 0.3rem; }
+
+  /* ── NAV BUTTONS ── */
+  .nav-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.65rem 1.6rem;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(154,111,34,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(154,111,34,0.45); }
+  .btn-secondary {
+    background: var(--warm);
+    color: var(--gold-dark);
+    border: 2px solid #e8d9b8;
+  }
+  .btn-secondary:hover { background: #fef3dc; }
+  .btn-danger {
+    background: linear-gradient(135deg, #8b1a1a, #c0392b);
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(192,57,43,0.3);
+  }
+  .btn-danger:hover { transform: translateY(-2px); }
+
+  /* ── SUBMIT CONFIRM ── */
+  #submit-bar {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #fff8ec;
+    border-radius: 16px;
+    border: 1px dashed #e8d9b8;
+  }
+  #unanswered-warn {
+    color: var(--red);
+    font-size: 0.88rem;
+    margin-bottom: 0.8rem;
+    display: none;
+  }
+
+  /* ── SCORE SCREEN ── */
+  #score-screen { display: none; animation: slideIn 0.5s ease; }
+  .score-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px solid #e8d9b8;
+    box-shadow: 0 6px 30px var(--shadow);
+    margin-bottom: 2rem;
+  }
+  .score-circle {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) calc(var(--pct) * 1%), #e8d9b8 0);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    position: relative;
+  }
+  .score-inner {
+    width: 104px; height: 104px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .score-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    line-height: 1;
+  }
+  .score-denom { font-size: 0.8rem; color: var(--grey); }
+  .score-grade {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .score-msg { color: var(--grey); font-size: 0.95rem; }
+  .stats-row {
+    display: flex; gap: 1rem; justify-content: center; margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    padding: 0.4rem 1.2rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .pill-correct { background: #d5f5e3; color: #145a32; }
+  .pill-wrong { background: #fadbd8; color: #7b241c; }
+
+  /* ── REVIEW SECTION ── */
+  .review-section h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.2rem;
+    color: var(--gold-dark);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e8d9b8;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .review-card {
+    background: #fff;
+    border: 1px solid #e8d9b8;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--gold);
+  }
+  .review-card.wrong-card { border-left-color: var(--red); }
+  .review-card.correct-card { border-left-color: var(--green); }
+  .review-q { font-weight: 600; font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.6rem; }
+  .review-ans {
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: var(--grey);
+  }
+  .review-ans span { font-weight: 700; }
+  .your-ans-correct { color: var(--green); }
+  .your-ans-wrong { color: var(--red); }
+  .correct-ans-label { color: var(--gold-dark); }
+
+  /* ── MINI MAP ── */
+  #q-map {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    background: #fff8ec;
+    border: 1px solid #e8d9b8;
+    border-radius: 12px;
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .map-dot {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    background: #e8d9b8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--grey);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 2px solid transparent;
+  }
+  .map-dot.answered { background: var(--warm); color: var(--gold-dark); border-color: var(--gold-light); }
+  .map-dot.current  { background: var(--gold); color: #fff; border-color: var(--gold-dark); transform: scale(1.1); }
+  .map-dot:hover { transform: scale(1.08); }
+
+  /* ── UTILS ── */
+  .hidden { display: none !important; }
+  .text-center { text-align: center; }
+  .mt-1 { margin-top: 1rem; }
+
+  @media(max-width: 600px) {
+    .q-card { padding: 1.2rem; }
+    main { padding: 1rem 0.7rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">課堂練習 · 期中考</div>
+  <h1>📚 服務品質 期中考測驗</h1>
+  <p class="header-sub">Chapter 01–05 ｜ 隨機抽題 25 題</p>
+</header>
+
+<div id="progress-wrap" class="hidden">
+  <span id="progress-label">作答進度</span>
+  <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
+  <span id="progress-count">0 / 25</span>
+</div>
+
+<main>
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <span class="start-icon">🎓</span>
+    <h2>準備好了嗎？</h2>
+    <div class="start-info">
+      <ul>
+        <li><span>📖</span><span>涵蓋範圍：第 1–5 章（服務業概念、本質、品質管理、定位、接觸）</span></li>
+        <li><span>🎲</span><span>每次測驗從 50 題題庫中隨機抽出 <strong>25 題</strong></span></li>
+        <li><span>📝</span><span>題型：是非題 ＋ 選擇題混合出現</span></li>
+        <li><span>✅</span><span>交卷後提供逐題詳細解析</span></li>
+        <li><span>⏱️</span><span>建議作答時間：約 15–20 分鐘</span></li>
+      </ul>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()" style="font-size:1.1rem;padding:0.8rem 2.5rem;">
+      開始測驗 →
+    </button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="hidden">
+    <div id="q-map"></div>
+    <div id="q-card-area"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="prev-btn" onclick="navigate(-1)">← 上一題</button>
+      <button class="btn btn-primary"  id="next-btn" onclick="navigate(1)">下一題 →</button>
+    </div>
+
+    <div id="submit-bar">
+      <div id="unanswered-warn">⚠️ 還有 <span id="unanswered-count"></span> 題未作答，建議全部完成再交卷。</div>
+      <button class="btn btn-danger" onclick="confirmSubmit()">📋 交卷 / 看解答</button>
+    </div>
+  </div>
+
+  <!-- SCORE SCREEN -->
+  <div id="score-screen">
+    <div class="score-card">
+      <div class="score-circle" id="score-circle">
+        <div class="score-inner">
+          <div class="score-num" id="score-num">-</div>
+          <div class="score-denom">/ 25</div>
+        </div>
+      </div>
+      <div class="score-grade" id="score-grade"></div>
+      <div class="score-msg"  id="score-msg"></div>
+      <div class="stats-row">
+        <div class="stat-pill pill-correct" id="stat-correct"></div>
+        <div class="stat-pill pill-wrong"   id="stat-wrong"></div>
+      </div>
+    </div>
+
+    <div class="review-section">
+      <h3>📋 逐題詳解</h3>
+      <div id="review-list"></div>
+    </div>
+
+    <div class="text-center mt-1">
+      <button class="btn btn-primary" onclick="location.reload()" style="font-size:1rem;padding:0.7rem 2rem;">🔄 重新測驗</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  QUESTION BANK  (50 questions)
+// ════════════════════════════════════════════════════════
+const BANK = [
+
+// ── CHAPTER 01 是非題 ──
+{
+  ch:'Ch.01 服務業的概念', type:'tf',
+  q:'服務業將成為未來各項產業發展之主流。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>服務業已被視為現代與後現代經濟的主導力量，各項統計數據均顯示服務業佔 GDP 比重持續提高，是未來產業發展主流。'
+},
+{
+  ch:'Ch.01 服務業的概念', type:'tf',
+  q:'國際競爭環境中，創造財富的根本動力既不是製造業，也不是貿易，而是服務業不斷提升生產力。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>在知識經濟與服務經濟時代，提升服務生產力才是國家財富創造的根本動力，有別於過去仰賴製造業或貿易的思維。'
+},
+{
+  ch:'Ch.01 服務業的概念', type:'tf',
+  q:'工業對於一國在國際舞台上的競爭優勢，具有舉足輕重的地位。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>工業（製造業）仍是構成一國競爭優勢的重要基礎，特別是在技術密集型產業方面，對國際競爭力影響深遠。'
+},
+{
+  ch:'Ch.01 服務業的概念', type:'tf',
+  q:'服務業係對消費者（需求者）提供服務之營利事業。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>服務業的核心定義即以提供有形或無形服務給消費者，並從中獲取利潤的事業型態。'
+},
+{
+  ch:'Ch.01 服務業的概念', type:'tf',
+  q:'服務業所提供的產品，除了有形的實體產品外，不包含無形的服務在內。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>服務業所提供的產品正是以<u>無形的服務</u>為主要核心，並可能搭配有形產品一同交付。純粹只有實體產品的說法是對製造業的描述。'
+},
+
+// ── CHAPTER 01 選擇題 ──
+{
+  ch:'Ch.01 服務業的概念', type:'mc',
+  q:'企業或個人，提供時間、地點、形式或心理效用的勞務，以謀求利潤的經濟活動，稱為？',
+  options:['製造業','服務業','農業','手工業'],
+  answer:1,
+  explain:'<strong>答案：(2) 服務業。</strong>服務業的定義即透過提供時間、地點、形式或心理效用的無形勞務來謀求利潤，有別於製造業以生產有形商品為主。'
+},
+{
+  ch:'Ch.01 服務業的概念', type:'mc',
+  q:'服務之生產與消費通常是同時進行的，這與實體產品必須經由製造、儲存、配送、銷售最後才得以消費的程序不同，上述是指服務業具有哪種特性？',
+  options:['異質性','同時性','無形性','易逝性'],
+  answer:1,
+  explain:'<strong>答案：(2) 同時性。</strong>服務的生產與消費同步發生（如理髮、醫療），稱為「同時性」（Inseparability）。這使服務無法像商品一樣事先大量生產再銷售。'
+},
+{
+  ch:'Ch.01 服務業的概念', type:'mc',
+  q:'服務業的產品係以勞務產品為導向，不但具有時效性，而且沒有實體，故無法事先生產並加以儲存，上述是指服務業具有哪種特性？',
+  options:['同時性','異質性','易逝性','無形性'],
+  answer:3,
+  explain:'<strong>答案：(4) 無形性。</strong>服務無實體、無法事先儲存，稱為「無形性」（Intangibility）。這是服務業與製造業最根本的差異之一。'
+},
+{
+  ch:'Ch.01 服務業的概念', type:'mc',
+  q:'服務業的生產與消費係同時進行的，當淡旺季或離尖峰產生明顯差距時，其供給彈性相對較？',
+  options:['厚','重','強','弱'],
+  answer:3,
+  explain:'<strong>答案：(4) 弱。</strong>因服務無法預先儲存，遇旺季需求暴增時，供給端無法立即彈性調整，故其供給彈性相對<u>弱</u>，這也是服務業需求管理（如尖峰定價）的重要原因。'
+},
+{
+  ch:'Ch.01 服務業的概念', type:'mc',
+  q:'卓越的服務是規劃管理的？',
+  options:['開始','結果','起頭','規定'],
+  answer:1,
+  explain:'<strong>答案：(2) 結果。</strong>卓越的服務品質並非偶然，而是長期有意識地規劃、設計與管理所達成的「結果」，必須透過系統性的服務管理才能實現。'
+},
+
+// ── CHAPTER 02 是非題 ──
+{
+  ch:'Ch.02 服務的本質', type:'tf',
+  q:'經濟愈是現代化，所提供的服務也就愈是多元和細微。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>隨著經濟發展，消費者需求日益精細化與個性化，服務種類也因此越趨多元、分工越趨細緻（如從綜合金融到專業理財顧問服務）。'
+},
+{
+  ch:'Ch.02 服務的本質', type:'tf',
+  q:'尊重設備的需求，並且予以滿足和照顧，就是好的服務。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>好的服務應以<u>顧客</u>的需求為核心，尊重並滿足「顧客」而非「設備」的需求；設備是服務傳遞的工具，非服務對象。'
+},
+{
+  ch:'Ch.02 服務的本質', type:'tf',
+  q:'服務係指一個組織提供另一群體的任何活動或利益，它基本上是無形的且無法產生事物的所有權。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>這是 Kotler 對服務的經典定義：服務是一方向另一方提供的活動或利益，本質上無形，且其生產可能與有形產品相關或無關，但不產生所有權的轉移。'
+},
+{
+  ch:'Ch.02 服務的本質', type:'tf',
+  q:'顧客滿意度等於顧客忠誠度。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>顧客滿意度與忠誠度雖正相關，但並不等同。滿意的顧客不一定會重複購買（仍可能因競爭者吸引而轉移），而忠誠顧客可能即使偶爾不滿意仍持續消費。'
+},
+{
+  ch:'Ch.02 服務的本質', type:'tf',
+  q:'服務是一種經濟活動，可以為顧客於特定地點或時間提供其利益與創造價值。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>服務透過在特定時間與地點交付，滿足顧客需求、創造效用與價值，這正是服務作為一種經濟活動的核心本質。'
+},
+
+// ── CHAPTER 02 選擇題 ──
+{
+  ch:'Ch.02 服務的本質', type:'mc',
+  q:'服務的元素，包含哪些？',
+  options:['與其他財貨無關而可以單獨銷售之無形活動','伴隨有形財貨所提供之無形活動','與產品或貨品配合購買之服務','以上皆是'],
+  answer:3,
+  explain:'<strong>答案：(4) 以上皆是。</strong>服務元素涵蓋三種形式：①純服務（單獨銷售之無形活動）、②伴隨有形產品的服務、③搭配購買的附加服務，三者均屬服務範疇。'
+},
+{
+  ch:'Ch.02 服務的本質', type:'mc',
+  q:'顧客的需求是？',
+  options:['變動的','固定的','制式化的','靜態的'],
+  answer:0,
+  explain:'<strong>答案：(1) 變動的。</strong>顧客的需求因人、因時、因情境而不斷變化，服務業必須具備彈性與適應力，才能持續滿足動態且多元的顧客期望。'
+},
+{
+  ch:'Ch.02 服務的本質', type:'mc',
+  q:'服務組織最重要的資產是指？',
+  options:['勞力','財力','人力','物力'],
+  answer:2,
+  explain:'<strong>答案：(3) 人力。</strong>服務業高度依賴人的互動與判斷，員工的服務態度、能力與情緒管理直接影響服務品質，因此「人力」是服務組織最核心、最寶貴的資產。'
+},
+{
+  ch:'Ch.02 服務的本質', type:'mc',
+  q:'服務企業根據市場需求制定的經營方針和經營方式，稱為？',
+  options:['服務補救','服務策略','服務失務','服務組織'],
+  answer:1,
+  explain:'<strong>答案：(2) 服務策略。</strong>服務策略是企業依據市場環境與顧客需求所制定的整體服務方向與經營方針，是服務金三角的核心要素之一。'
+},
+{
+  ch:'Ch.02 服務的本質', type:'mc',
+  q:'服務金三角的關鍵要素是？',
+  options:['服務策略','服務人員','服務組織','以上皆是'],
+  answer:3,
+  explain:'<strong>答案：(4) 以上皆是。</strong>服務金三角（Service Triangle）由「服務策略」、「服務人員」、「服務系統（組織）」三個要素共同構成，三者相互支撐才能提供卓越服務。'
+},
+
+// ── CHAPTER 03 是非題 ──
+{
+  ch:'Ch.03 服務品質管理', type:'tf',
+  q:'品質是一句成語，屬於組織文化的一部份。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>「品質」不是成語，而是一個管理概念——產品或服務符合顧客期望的程度。品質可以是組織文化的一部分，但這不代表品質本身是「成語」。'
+},
+{
+  ch:'Ch.03 服務品質管理', type:'tf',
+  q:'服務品質是顧客「事前期待」與「實績評價」之相對關係。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>根據 PZB 理論，服務品質 = 顧客事前期望（Expectation）vs. 實際感受（Perception）的差距。若實績 ≥ 期待，顧客感知服務品質良好。'
+},
+{
+  ch:'Ch.03 服務品質管理', type:'tf',
+  q:'服務品質不是以事物的性質與特性產生的量化衡量結果，而是以消費者對事務的主觀感覺。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>服務品質本質上是顧客的主觀感知與評判，而非可以客觀測量的物理量化指標，不同顧客對同一服務可能有截然不同的品質感受。'
+},
+{
+  ch:'Ch.03 服務品質管理', type:'tf',
+  q:'魅力品質是一種提供的服務水準認知與顧客期望的服務符合程度的檢視結果。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>題目描述的是「當然品質」（One-dimensional Quality）的概念。「魅力品質」（Attractive Quality）是指超出顧客預期、帶來驚喜與愉悅的服務特性，其有無不影響基本滿意度，但具備時能大幅提升滿意度。'
+},
+{
+  ch:'Ch.03 服務品質管理', type:'tf',
+  q:'服務品質是讓顧客非常驚喜及非常愉快的服務品質，自始至終顧客對於服務品質都非常滿意。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>「讓顧客非常驚喜愉快」描述的是「魅力品質」，但魅力品質一旦顧客習以為常，就會升格為「基本期望」，不再帶來驚喜感，因此並非自始至終都維持高度滿意。'
+},
+
+// ── CHAPTER 03 選擇題 ──
+{
+  ch:'Ch.03 服務品質管理', type:'mc',
+  q:'維繫企業形象及服務滿意度之關鍵要素為？',
+  options:['產品品質','服務品質','生活品質','教育品質'],
+  answer:1,
+  explain:'<strong>答案：(2) 服務品質。</strong>在競爭激烈的服務業市場，維繫企業形象與顧客滿意度的最關鍵要素是服務品質——它直接影響顧客的感受、口碑與回購意願。'
+},
+{
+  ch:'Ch.03 服務品質管理', type:'mc',
+  q:'產品或服務之特性能達成顧客期望的水準，稱為？',
+  options:['規劃','管理','監督','品質'],
+  answer:3,
+  explain:'<strong>答案：(4) 品質。</strong>品質的定義即產品或服務能夠滿足顧客需求與期望的程度，這是品質管理中最基本、最核心的概念。'
+},
+{
+  ch:'Ch.03 服務品質管理', type:'mc',
+  q:'餐旅業係以販賣下列何者為主的事業？',
+  options:['團體服務','貴賓服務','個人服務','餐飲服務'],
+  answer:3,
+  explain:'<strong>答案：(4) 餐飲服務。</strong>餐旅業（Hospitality Industry）的核心商品是「餐飲服務」，涵蓋食物、飲料及相關服務體驗，是餐廳、飯店等業態的主要收入來源。'
+},
+{
+  ch:'Ch.03 服務品質管理', type:'mc',
+  q:'下列何者的優勢為爭取客源之主要關鍵之一？',
+  options:['服務品質','產品價格','產品品質','公司形象'],
+  answer:0,
+  explain:'<strong>答案：(1) 服務品質。</strong>在產品同質化日益嚴重的今日，服務品質的差異是吸引並留住顧客的最主要競爭優勢，也是顧客選擇服務提供者的首要考量。'
+},
+{
+  ch:'Ch.03 服務品質管理', type:'mc',
+  q:'服務業市場會受到下列何者的變動而有所影響？',
+  options:['經濟','政治','教育','文化'],
+  answer:0,
+  explain:'<strong>答案：(1) 經濟。</strong>經濟環境（如景氣循環、消費能力、利率、匯率等）對服務業市場有最直接且深遠的影響，是影響服務需求量最關鍵的外部因素。'
+},
+
+// ── CHAPTER 04 是非題 ──
+{
+  ch:'Ch.04 服務定位', type:'tf',
+  q:'樹立品牌、尊重創意，是市場競爭力關鍵基石。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>品牌建立能提升顧客認知與忠誠度，創意則驅動服務創新與差異化，兩者共同構成服務業在市場競爭中的重要基礎。'
+},
+{
+  ch:'Ch.04 服務定位', type:'tf',
+  q:'服務業的資源無限，如何在所處環境中，有效地配置及運用相關資源，以達到最大效益，為服務業所面臨的重要課題。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>服務業的資源並非無限，而是<u>有限</u>的。正因資源有限，如何有效配置與運用才成為企業面臨的重要課題與挑戰。'
+},
+{
+  ch:'Ch.04 服務定位', type:'tf',
+  q:'「交人、交心、交利」都是用「心」去提升服務品質的好方法。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>「交人」（建立人際關係）、「交心」（真誠關懷顧客）、「交利」（為顧客創造利益）是以顧客為核心、用心提升服務品質的三個層次。'
+},
+{
+  ch:'Ch.04 服務定位', type:'tf',
+  q:'在服務業市場上，各種有形產品定價的概念和方法，均適用於服務產品定價。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>服務具有無形性、異質性等特性，使其定價策略與有形產品有所不同。例如服務品質難以事前驗證、無法存貨等特性，使傳統定價方法並不完全適用。'
+},
+{
+  ch:'Ch.04 服務定位', type:'tf',
+  q:'服務業從業人員服務態度的表現，是服務業展現誠意的第一線表徵。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>第一線服務人員的態度、言行舉止直接代表企業形象，是顧客接觸服務的第一印象，也是服務業展現誠意與專業最直接的方式。'
+},
+
+// ── CHAPTER 04 選擇題 ──
+{
+  ch:'Ch.04 服務定位', type:'mc',
+  q:'企業依據其提供服務的成本決定服務的價格，稱為？',
+  options:['競爭導向定價法','需求導向定價','供給導向定價','成本導向定價法'],
+  answer:3,
+  explain:'<strong>答案：(4) 成本導向定價法。</strong>成本導向定價法是以服務的生產成本為基礎，加上合理利潤來制定售價，是最基本也最常見的定價方法之一。'
+},
+{
+  ch:'Ch.04 服務定位', type:'mc',
+  q:'客人在餐廳裡享受到的實實在在的服務，稱為？',
+  options:['隱含的服務','明顯的服務','高級的服務','普通的服務'],
+  answer:1,
+  explain:'<strong>答案：(2) 明顯的服務。</strong>「明顯服務」（Explicit Service）是顧客能直接感受與體驗的服務特性，如餐廳的菜餚美味、服務員的態度，與「隱含服務」（環境氣氛等）相對。'
+},
+{
+  ch:'Ch.04 服務定位', type:'mc',
+  q:'「工欲善其事，必先利其？」',
+  options:['刀','劍','器','筆'],
+  answer:2,
+  explain:'<strong>答案：(3) 器。</strong>原文出自《論語·衛靈公》：「工欲善其事，必先利其<u>器</u>。」意指要做好工作，必須先備好工具與準備；應用於服務業，強調培訓員工與完善服務設施的重要性。'
+},
+{
+  ch:'Ch.04 服務定位', type:'mc',
+  q:'服務品質具有很高的？',
+  options:['差異性','戰略性','投機性','積極性'],
+  answer:0,
+  explain:'<strong>答案：(1) 差異性。</strong>服務品質的「差異性」（Variability / Heterogeneity）是指即使同一服務，因提供者、時間、顧客不同，品質表現也可能有所差異，這是服務業品質管理的核心挑戰。'
+},
+{
+  ch:'Ch.04 服務定位', type:'mc',
+  q:'旅客參與活動過程中，有助於參與者、個人改善身心狀態，或滿足個人需求之現象，稱為？',
+  options:['服務藍圖','服務創新','服務利益追求','服務技巧'],
+  answer:2,
+  explain:'<strong>答案：(3) 服務利益追求。</strong>顧客參與服務過程中，藉由服務改善身心或滿足需求的目的性行為，稱為「服務利益追求」，強調顧客主動從服務互動中獲取價值。'
+},
+
+// ── CHAPTER 05 是非題 ──
+{
+  ch:'Ch.05 服務接觸', type:'tf',
+  q:'服務態度是指顧客與服務機構直接互動的過程，也是顧客與服務傳遞系統的互動。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>題目描述的是「服務接觸」（Service Encounter）的定義，而非「服務態度」。服務態度是指服務人員在服務過程中所展現的心理狀態與行為表現。'
+},
+{
+  ch:'Ch.05 服務接觸', type:'tf',
+  q:'服務的最大特性就是顧客參與服務的提供過程。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>服務與製造業最大的差異在於顧客通常需要親身參與服務的生產/傳遞過程（如看診、剪髮），顧客的涉入程度直接影響服務體驗與品質。'
+},
+{
+  ch:'Ch.05 服務接觸', type:'tf',
+  q:'動物之間的接觸與交流，包括顧客、服務組織、服務人員等三項因素。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:1,
+  explain:'<strong>錯誤。</strong>「顧客、服務組織、服務人員」這三項因素描述的是<u>人</u>與人之間的服務接觸三角，而非動物之間的接觸。此題概念混淆，正確說法應是「人與人（或人與系統）之間」。'
+},
+{
+  ch:'Ch.05 服務接觸', type:'tf',
+  q:'顧客服務滿意的企業文化是建構整體顧客服務體系組織的基石。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>以顧客滿意為核心的企業文化是驅動全體員工重視服務品質的根本動力，也是建立完善顧客服務體系組織的基石，少了這種文化，再好的服務制度也難以落實。'
+},
+{
+  ch:'Ch.05 服務接觸', type:'tf',
+  q:'情緒勞務規範會成為現代服務業者挑戰的新顯學。',
+  options:['○ 正確','✕ 錯誤'],
+  answer:0,
+  explain:'<strong>正確。</strong>情緒勞務（Emotional Labor）指服務人員在工作中管理與表達情緒的要求（如「微笑服務」）。如何在高壓環境下維護員工身心健康並保持服務品質，已成為現代服務管理的重要課題。'
+},
+
+// ── CHAPTER 05 選擇題 ──
+{
+  ch:'Ch.05 服務接觸', type:'mc',
+  q:'顧客與服務提供者互動的時刻，稱為？',
+  options:['服務失誤','服務接觸','服務補救','服務定位'],
+  answer:1,
+  explain:'<strong>答案：(2) 服務接觸。</strong>「服務接觸」（Service Encounter）又稱「真實的瞬間」（Moment of Truth），是顧客與服務提供者直接互動的時刻，對顧客的服務品質感知至關重要。'
+},
+{
+  ch:'Ch.05 服務接觸', type:'mc',
+  q:'服務者為被服務者的服務過程中，在言行舉止方面所表現出來的一種神態，稱為？',
+  options:['服務接觸','服務缺口','服務態度','服務品質'],
+  answer:2,
+  explain:'<strong>答案：(3) 服務態度。</strong>服務態度是指服務人員在提供服務時，透過言語、表情、肢體動作等各方面所展現的心理狀態與行為表現，直接影響顧客的主觀感受。'
+},
+{
+  ch:'Ch.05 服務接觸', type:'mc',
+  q:'用來評估顧客在服務接觸時所產生的滿意與不滿意的工具，稱為？',
+  options:['關鍵的事件方法','彈性方法','統計方法','預測方法'],
+  answer:0,
+  explain:'<strong>答案：(1) 關鍵的事件方法（Critical Incident Technique, CIT）。</strong>此方法透過收集顧客對特定服務接觸中印象深刻的滿意或不滿意事件，來分析服務品質的優劣，是服務管理研究的重要工具。'
+},
+{
+  ch:'Ch.05 服務接觸', type:'mc',
+  q:'公司提供給顧客的服務，稱為？',
+  options:['外部服務','內部服務','隱性服務','顯性服務'],
+  answer:0,
+  explain:'<strong>答案：(1) 外部服務。</strong>「外部服務」是指企業直接提供給顧客（外部市場）的服務，與「內部服務」（公司員工彼此間的服務）相對，是顧客直接感受到的服務體驗。'
+},
+{
+  ch:'Ch.05 服務接觸', type:'mc',
+  q:'公司員工彼此之間的互動服務，稱為？',
+  options:['餐飲服務','桌邊服務','外部服務','內部服務'],
+  answer:3,
+  explain:'<strong>答案：(4) 內部服務。</strong>「內部服務」（Internal Service）是指組織內部員工之間相互提供的支援與服務，良好的內部服務是提升員工滿意度、進而提升外部服務品質的重要基礎。'
+},
+
+];
+
+// ════════════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════════════
+let questions = [];
+let answers   = [];  // null = unanswered
+let current   = 0;
+let submitted = false;
+
+// ════════════════════════════════════════════════════════
+//  SHUFFLE & START
+// ════════════════════════════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  questions = shuffle(BANK).slice(0, 25);
+  answers   = new Array(25).fill(null);
+  current   = 0;
+
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  document.getElementById('progress-wrap').classList.remove('hidden');
+
+  buildMap();
+  renderQ(0);
+  updateProgress();
+}
+
+// ════════════════════════════════════════════════════════
+//  MAP
+// ════════════════════════════════════════════════════════
+function buildMap() {
+  const map = document.getElementById('q-map');
+  map.innerHTML = '';
+  for (let i = 0; i < 25; i++) {
+    const d = document.createElement('div');
+    d.className = 'map-dot' + (i === 0 ? ' current' : '');
+    d.id = `dot-${i}`;
+    d.textContent = i + 1;
+    d.onclick = () => goTo(i);
+    map.appendChild(d);
+  }
+}
+
+function updateMap() {
+  for (let i = 0; i < 25; i++) {
+    const d = document.getElementById(`dot-${i}`);
+    d.className = 'map-dot';
+    if (answers[i] !== null) d.classList.add('answered');
+    if (i === current) d.classList.add('current');
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  RENDER QUESTION
+// ════════════════════════════════════════════════════════
+function renderQ(idx) {
+  const q   = questions[idx];
+  const ans = answers[idx];
+  const area = document.getElementById('q-card-area');
+
+  const typeLabel = q.type === 'tf'
+    ? '<span class="type-tag type-tf">是非題</span>'
+    : '<span class="type-tag type-mc">選擇題</span>';
+
+  let optHTML = '';
+  if (q.type === 'tf') {
+    optHTML = '<div class="tf-options">';
+    q.options.forEach((opt, i) => {
+      let cls = 'tf-btn';
+      if (ans !== null) {
+        if (i === q.answer) cls += ' correct';
+        else if (i === ans && ans !== q.answer) cls += ' wrong';
+      } else if (i === ans) cls += ' selected';
+      const disabled = ans !== null ? 'disabled' : '';
+      optHTML += `<button class="${cls}" onclick="selectAnswer(${i})" ${disabled}>${opt}</button>`;
+    });
+    optHTML += '</div>';
+  } else {
+    optHTML = '<div class="options">';
+    q.options.forEach((opt, i) => {
+      let cls = 'option-btn';
+      if (ans !== null) {
+        if (i === q.answer) cls += ' correct';
+        else if (i === ans && ans !== q.answer) cls += ' wrong';
+      } else if (i === ans) cls += ' selected';
+      const disabled = ans !== null ? 'disabled' : '';
+      const label = ['(1)','(2)','(3)','(4)'][i];
+      optHTML += `<button class="${cls}" onclick="selectAnswer(${i})" ${disabled}>${label} ${opt}</button>`;
+    });
+    optHTML += '</div>';
+  }
+
+  let explainHTML = '';
+  if (ans !== null) {
+    const correct = ans === q.answer;
+    const icon = correct ? '✅' : '❌';
+    explainHTML = `
+      <div class="explanation-box">
+        <div class="answer-badge badge-correct-ans">正確答案：${q.options[q.answer]}</div><br>
+        <span class="result-icon">${icon}</span>
+        ${q.explain}
+      </div>`;
+  }
+
+  area.innerHTML = `
+    <div class="q-card">
+      <div class="q-number">
+        第 ${idx + 1} 題 / 共 25 題
+        <span class="chapter-tag">${q.ch}</span>${typeLabel}
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${optHTML}
+      ${explainHTML}
+    </div>`;
+
+  document.getElementById('prev-btn').disabled = idx === 0;
+  document.getElementById('next-btn').style.display = idx === 24 ? 'none' : '';
+}
+
+// ════════════════════════════════════════════════════════
+//  SELECT ANSWER
+// ════════════════════════════════════════════════════════
+function selectAnswer(i) {
+  if (answers[current] !== null) return;
+  answers[current] = i;
+  renderQ(current);
+  updateMap();
+  updateProgress();
+}
+
+// ════════════════════════════════════════════════════════
+//  NAVIGATE
+// ════════════════════════════════════════════════════════
+function navigate(dir) {
+  goTo(current + dir);
+}
+function goTo(idx) {
+  if (idx < 0 || idx >= 25) return;
+  current = idx;
+  renderQ(idx);
+  updateMap();
+}
+
+// ════════════════════════════════════════════════════════
+//  PROGRESS
+// ════════════════════════════════════════════════════════
+function updateProgress() {
+  const done = answers.filter(a => a !== null).length;
+  document.getElementById('progress-count').textContent = `${done} / 25`;
+  document.getElementById('progress-bar-fill').style.width = `${(done/25)*100}%`;
+}
+
+// ════════════════════════════════════════════════════════
+//  SUBMIT
+// ════════════════════════════════════════════════════════
+function confirmSubmit() {
+  const unanswered = answers.filter(a => a === null).length;
+  if (unanswered > 0) {
+    const warn = document.getElementById('unanswered-warn');
+    warn.style.display = 'block';
+    document.getElementById('unanswered-count').textContent = unanswered;
+    if (!confirm(`還有 ${unanswered} 題未作答，確定要交卷嗎？`)) return;
+  }
+  showScore();
+}
+
+// ════════════════════════════════════════════════════════
+//  SCORE SCREEN
+// ════════════════════════════════════════════════════════
+function showScore() {
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('progress-wrap').classList.add('hidden');
+  const ss = document.getElementById('score-screen');
+  ss.style.display = 'block';
+
+  const correct = answers.filter((a, i) => a === questions[i].answer).length;
+  const pct = Math.round((correct / 25) * 100);
+
+  // Circle
+  const circle = document.getElementById('score-circle');
+  circle.style.setProperty('--pct', pct);
+
+  document.getElementById('score-num').textContent = correct;
+
+  let grade = '', msg = '', color = '';
+  if (pct >= 90)      { grade = '🏆 優秀'; msg = '太棒了！服務品質概念掌握得很好！'; color = '#9a6f22'; }
+  else if (pct >= 80) { grade = '🎖️ 良好'; msg = '表現不錯，再複習幾個重點就更完美了！'; color = '#2e86ab'; }
+  else if (pct >= 70) { grade = '📘 及格'; msg = '基礎還算紮實，建議針對錯題再加強！'; color = '#e67e22'; }
+  else if (pct >= 60) { grade = '⚠️ 勉強及格'; msg = '有待加強，請重新複習各章重點概念。'; color = '#e74c3c'; }
+  else                { grade = '❗ 不及格'; msg = '需要加油！建議重新閱讀教材再次測驗。'; color = '#c0392b'; }
+
+  const gradeEl = document.getElementById('score-grade');
+  gradeEl.textContent = `${pct} 分 — ${grade}`;
+  gradeEl.style.color = color;
+  document.getElementById('score-msg').textContent = msg;
+  document.getElementById('stat-correct').textContent = `✅ 答對 ${correct} 題`;
+  document.getElementById('stat-wrong').textContent   = `❌ 答錯 ${25 - correct} 題`;
+
+  // Review
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.answer;
+    const card = document.createElement('div');
+    card.className = `review-card ${isCorrect ? 'correct-card' : 'wrong-card'}`;
+
+    const typeStr = q.type === 'tf' ? '[是非]' : '[選擇]';
+    const yourStr = userAns === null
+      ? '<span class="your-ans-wrong">（未作答）</span>'
+      : isCorrect
+        ? `<span class="your-ans-correct">✅ ${q.options[userAns]}</span>`
+        : `<span class="your-ans-wrong">❌ ${q.options[userAns]}</span>`;
+
+    const optLabel = q.type === 'mc'
+      ? ['(1)','(2)','(3)','(4)'][q.answer] + ' ' + q.options[q.answer]
+      : q.options[q.answer];
+
+    card.innerHTML = `
+      <div class="q-number">
+        <span>第 ${i+1} 題</span>
+        <span class="chapter-tag">${q.ch}</span>
+      </div>
+      <div class="review-q">${typeStr} ${q.q}</div>
+      <div class="review-ans">
+        你的答案：${yourStr}<br>
+        <span class="correct-ans-label">正確答案：<span style="font-weight:700;color:#5d4037">✅ ${optLabel}</span></span><br><br>
+        💡 ${q.explain}
+      </div>`;
+    reviewList.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
